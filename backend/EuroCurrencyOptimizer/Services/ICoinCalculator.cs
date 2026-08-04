@@ -4,6 +4,6 @@ namespace EuroCurrencyOptimizer.Services
 {
     public interface ICoinCalculator
     {
-        CoinCalculationResult Calulate(decimal Amount);
+        CoinCalculationResult Calculate(decimal Amount);
     }
 }
