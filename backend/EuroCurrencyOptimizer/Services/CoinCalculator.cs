@@ -24,7 +24,7 @@ namespace EuroCurrencyOptimizer.Services
 
         public CoinCalculationResult Calculate(decimal Amount)
         {
-            if (Amount < 0)
+            if (Amount < 0.01M)
             {
                 throw new ArgumentOutOfRangeException(nameof(Amount), "Der Betrag muss größer als null sein.");
             }
