@@ -23,6 +23,16 @@ namespace EuroCurrencyOptimizer.Services
 
         public CoinCalculationResult Calulate(decimal Amount)
         {
+            if (Amount < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(Amount), "Der Betrag muss größer als null sein.");
+            }
+
+            if(Amount != Math.Round(Amount, 2))
+            {
+                throw new ArgumentOutOfRangeException(nameof(Amount), "Der Betrag darf nicht mehr als zwei Dezimalstellen haben.");
+            }
+
             var remaining = Amount;
             var coins = new List<CoinValue>();
             var totalCoins = 0;
