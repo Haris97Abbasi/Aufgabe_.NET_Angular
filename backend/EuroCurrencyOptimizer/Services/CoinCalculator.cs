@@ -21,7 +21,7 @@ namespace EuroCurrencyOptimizer.Services
             ("0,01", 0.01M)
         ];
 
-        public CoinCalculationResult Calulate(decimal Amount)
+        public CoinCalculationResult Calculate(decimal Amount)
         {
             if (Amount < 0)
             {
