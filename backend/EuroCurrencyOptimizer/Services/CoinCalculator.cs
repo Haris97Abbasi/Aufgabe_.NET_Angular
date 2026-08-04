@@ -40,7 +40,7 @@ namespace EuroCurrencyOptimizer.Services
 
             foreach (var (label, coinValue) in CoinValues)
             {
-                var quantity = Convert.ToInt32((remaining / coinValue));
+                var quantity = (int)Math.Floor((remaining / coinValue));
                 remaining %= coinValue;
                 coins.Add(new CoinValue(label, coinValue, quantity));
                 totalCoins += quantity;
