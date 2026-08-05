@@ -1,0 +1,35 @@
+<form class="tile-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div class="field">
+    <label for="amount">Betrag in €</label>
+    <input id="amount" type="number" step="1" min="0.01" formControlName="amount" />
+    <span class="amount"> {{ amountLabel }}</span>
+
+    @if (form.controls.amount.touched && form.controls.amount.invalid) {
+      <div class="error">
+        @if (form.controls.amount.hasError('required')) {
+          <span>Es ist erforderlich, einen Betrag einzugeben. </span>
+        }
+        @if (form.controls.amount.hasError('min')) {
+          <span>Der Betrag muss mindestens 0,01 € betragen. </span>
+        }
+        @if (form.controls.amount.hasError('pattern')) {
+          <span>Der Betrag darf maximal zwei Dezimalstellen haben. </span>
+        }
+      </div>
+    }
+  </div>
+
+  <fieldset class="field mode-toggle">
+    <legend>Berechnung über</legend>
+    <label>
+      <input type="radio" formControlName="mode" value="frontend" />
+      Frontend
+    </label>
+    <label>
+      <input type="radio" formControlName="mode" value="backend" />
+      Backend
+    </label>
+  </fieldset>
+
+  <button type="submit" [disabled]="form.invalid">Berechnen</button>
+</form>
