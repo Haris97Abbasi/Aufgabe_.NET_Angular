@@ -1,0 +1,6 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e0e7ff 0%, #f5f7fa 50%, #e0f2fe 100%);
+  padding: 2rem;
+}

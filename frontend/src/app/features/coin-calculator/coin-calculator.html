@@ -19,17 +19,17 @@
     }
   </div>
 
-  <fieldset class="field mode-toggle">
-    <legend>Berechnung über</legend>
-    <label>
-      <input type="radio" formControlName="mode" value="frontend" />
-      Frontend
-    </label>
-    <label>
-      <input type="radio" formControlName="mode" value="backend" />
-      Backend
-    </label>
-  </fieldset>
+    <fieldset class="field mode-toggle">
+        <legend>Berechnung über</legend>
+        <label class="form-check form-check-inline">
+            <input type="radio" class="form-check-input" formControlName="mode" value="frontend" />
+            Frontend
+        </label>
+        <label class="form-check form-check-inline">
+            <input type="radio" class="form-check-input" formControlName="mode" value="backend" />
+            Backend
+        </label>
+    </fieldset>
 
   <button type="submit" [disabled]="form.invalid">Berechnen</button>
 </form>
@@ -37,7 +37,7 @@
 @if (result) {
   <!-- <pre class="result-debug">{{ result | json }}</pre> -->
 
-  <table class="result-table">
+  <table class="result-table table table-striped table-bordered table-hover">
     <caption>Aktuelles Ergebnis — {{ result.amount }} €</caption>
     <thead>
       <tr>
@@ -65,7 +65,7 @@
 }
 
 @if (comparison) {
-  <table class="comparison-table">
+  <table class="comparison-table table table-striped table-bordered table-hover">
     <caption>Vergleich mit dem vorherigen Ergebnis</caption>
     <thead>
       <tr>
