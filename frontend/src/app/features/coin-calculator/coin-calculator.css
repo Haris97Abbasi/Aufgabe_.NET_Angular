@@ -33,3 +33,38 @@ button {
   align-self: flex-start;
   padding: 0.5rem 1.25rem;
 }
+
+.result-table,
+.comparison-table {
+  margin-top: 1.5rem;
+  border-collapse: collapse;
+  max-width: 24rem;
+}
+
+.result-table caption,
+.comparison-table caption {
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.result-table th,
+.result-table td,
+.comparison-table th,
+.comparison-table td {
+  border: 1px solid #ccc;
+  padding: 0.4rem 0.75rem;
+  text-align: right;
+}
+
+.result-table th:first-child,
+.result-table td:first-child,
+.comparison-table th:first-child,
+.comparison-table td:first-child {
+  text-align: left;
+}
+
+.result-table tfoot td,
+.comparison-table tfoot td {
+  font-weight: 600;
+}

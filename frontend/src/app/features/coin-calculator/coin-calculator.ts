@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
-import { JsonPipe } from '@angular/common';
+// import { JsonPipe } from '@angular/common';
+import { compareCoinCalculations, CoinCalculationDiff } from './coin-comparison';
 import { CoinCalculationResult } from '../../models/coin-calculation-result.model';
 import { CoinApiService } from '../../services/coin-api.service';
 import { CoinCalculatorService } from '../../services/coin-calculator.service';
@@ -10,7 +11,8 @@ export type CalculationMode = 'frontend' | 'backend';
 @Component({
   selector: 'app-coin-calculator',
   standalone: true,
-  imports: [ReactiveFormsModule, JsonPipe],
+  // imports: [ReactiveFormsModule, JsonPipe],
+  imports: [ReactiveFormsModule],
   templateUrl: './coin-calculator.html',
   styleUrl: './coin-calculator.css',
 })
@@ -37,6 +39,13 @@ export class CoinCalculator {
     return amount && amount > 0 ? `${amount}`.replace('.', ',') + ` €`: '';
   }
 
+  get comparison(): CoinCalculationDiff | null {
+    if (!this.result || !this.previousResult) {
+      return null;
+    }
+    return compareCoinCalculations(this.result, this.previousResult);
+  }
+
   onSubmit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
@@ -46,10 +55,12 @@ export class CoinCalculator {
     const { amount, mode } = this.form.getRawValue();
 
     if (mode === 'frontend') {
-        this.applyResult = this.calculatorService.calculate(amount!);
-      } else {
-        this.apiService.calculate(amount!).subscribe((result) => this.applyResult(result));
-      }
+      const result = this.calculatorService.calculate(amount!); 
+      this.applyResult(result);
+    } 
+    else {
+      this.apiService.calculate(amount!).subscribe((result) => this.applyResult(result));
+    }
   }
 
   private applyResult(newResult: CoinCalculationResult): void {

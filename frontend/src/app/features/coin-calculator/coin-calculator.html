@@ -35,5 +35,59 @@
 </form>
 
 @if (result) {
-  <pre class="result-debug">{{ result | json }}</pre>
+  <!-- <pre class="result-debug">{{ result | json }}</pre> -->
+
+  <table class="result-table">
+    <caption>Aktuelles Ergebnis — {{ result.amount }} €</caption>
+    <thead>
+      <tr>
+        <th>Schein / Münze</th>
+        <th>Anzahl</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (coin of result.coins; track coin.coinLabel) {
+        <tr>
+          <td>{{ coin.coinLabel }}</td>
+          <td>{{ coin.value }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <td>Gesamtzahl</td>
+        <td>{{ result.totalCoins }}</td>
+      </tr>
+    </tfoot>
+  </table>
+}
+
+@if (comparison) {
+  <table class="comparison-table">
+    <caption>Vergleich mit dem vorherigen Ergebnis</caption>
+    <thead>
+      <tr>
+        <th>Schein / Münze</th>
+        <th>Anzahl</th>
+        <th>Differenz</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (coin of comparison.coins; track coin.coinLabel) {
+        <tr>
+          <td>{{ coin.coinLabel }}</td>
+          <td>{{ coin.quantity }}</td>
+          <td>{{ coin.diffLabel }}</td>
+        </tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <td>Gesamt</td>
+        <td>{{ comparison.totalCoins }}</td>
+        <td>{{ comparison.totalDiffLabel }}</td>
+      </tr>
+    </tfoot>
+  </table>
+
 }
