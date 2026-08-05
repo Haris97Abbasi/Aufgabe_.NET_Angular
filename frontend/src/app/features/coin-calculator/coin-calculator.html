@@ -47,10 +47,12 @@
     </thead>
     <tbody>
       @for (coin of result.coins; track coin.coinLabel) {
-        <tr>
-          <td>{{ coin.coinLabel }}</td>
-          <td>{{ coin.value }}</td>
-        </tr>
+        @if(coin.value > 0){
+            <tr>
+                <td>{{ coin.coinLabel }}</td>
+                <td>{{ coin.value }}</td>
+            </tr>
+        }
       }
     </tbody>
     <tfoot>
@@ -68,23 +70,28 @@
     <thead>
       <tr>
         <th>Schein / Münze</th>
-        <th>Anzahl</th>
+        <th>Aktuelle Anzahl</th>
+        <th>Vorherige Anzahl</th>
         <th>Differenz</th>
       </tr>
     </thead>
     <tbody>
       @for (coin of comparison.coins; track coin.coinLabel) {
-        <tr>
-          <td>{{ coin.coinLabel }}</td>
-          <td>{{ coin.quantity }}</td>
-          <td>{{ coin.diffLabel }}</td>
-        </tr>
+        @if(coin.quantity != 0 || coin.quantityPrevious != 0){
+            <tr>
+            <td>{{ coin.coinLabel }}</td>
+            <td>{{ coin.quantity }}</td>
+            <td>{{ coin.quantityPrevious }}</td>
+            <td>{{ coin.diffLabel }}</td>
+            </tr>
+        }
       }
     </tbody>
     <tfoot>
       <tr>
         <td>Gesamt</td>
         <td>{{ comparison.totalCoins }}</td>
+        <td>{{ comparison.totalCoinsPrevious }}</td>
         <td>{{ comparison.totalDiffLabel }}</td>
       </tr>
     </tfoot>

@@ -8,5 +8,5 @@ import { CoinCalculator } from './features/coin-calculator/coin-calculator';
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('EuroCurrencyOptimizer');
+  protected readonly title = signal('Wechselgeldproblem - .NET / Angular');
 }

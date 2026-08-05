@@ -4,6 +4,7 @@ export interface CoinQuantityDiff {
   coinLabel: string;
   amount: number;
   quantity: number;
+  quantityPrevious: number,
   diff: number;
   diffLabel: string;
 }
@@ -11,6 +12,7 @@ export interface CoinQuantityDiff {
 export interface CoinCalculationDiff {
   coins: CoinQuantityDiff[];
   totalCoins: number;
+  totalCoinsPrevious: number;
   totalDiff: number;
   totalDiffLabel: string;
 }
@@ -31,6 +33,7 @@ export function compareCoinCalculations(
       coinLabel: coin.coinLabel,
       amount: coin.amount,
       quantity: coin.value,
+      quantityPrevious: previous?.coins[index]?.value ?? 0,
       diff,
       diffLabel: formatDiff(diff),
     };
@@ -41,6 +44,7 @@ export function compareCoinCalculations(
   return {
     coins,
     totalCoins: current.totalCoins,
+    totalCoinsPrevious: previous?.totalCoins ?? 0,
     totalDiff,
     totalDiffLabel: formatDiff(totalDiff),
   };
