@@ -5,7 +5,7 @@ import { CoinCalculationResult } from '../models/coin-calculation-result.model';
 
 @Injectable({ providedIn: 'root' })
 export class CoinApiService {
-  private readonly apiUrl = 'http://localhost:5063/api/coin-calculations';
+  private readonly apiUrl = 'https://localhost:7131/api/coin-calculations';
 
   constructor(private readonly http: HttpClient) {}
 

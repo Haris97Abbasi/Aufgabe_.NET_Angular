@@ -2,11 +2,21 @@ import { Injectable } from '@angular/core';
 import { CoinCalculationResult } from '../models/coin-calculation-result.model';
 import { CoinValue } from '../models/coin-values.model';
 
-const TILE_SIZES: { label: string; amount: number }[] = [
-  { label: '100x100', amount: 10000 },
-  { label: '50x50', amount: 2500 },
-  { label: '20x20', amount: 400 },
-  { label: '10x10', amount: 100 },
+const COIN_VALUES: { label: string; coinValue: number }[] = [
+  { label: '200,00', coinValue: 200 },
+  { label: '100,00', coinValue: 100 },
+  { label: '50,00', coinValue: 50 },
+  { label: '20,00', coinValue: 20 },
+  { label: '10,00', coinValue: 10 },
+  { label: '5,00', coinValue: 5 },
+  { label: '2,00', coinValue: 2 },
+  { label: '1,00', coinValue: 1 },
+  { label: '0,50', coinValue: 0.5 },
+  { label: '0,20', coinValue: 0.2 },
+  { label: '0,10', coinValue: 0.1 },
+  { label: '0,05', coinValue: 0.05 },
+  { label: '0,02', coinValue: 0.02 },
+  { label: '0,01', coinValue: 0.01 }
 ];
 
 @Injectable({ providedIn: 'root' })
@@ -24,10 +34,11 @@ export class CoinCalculatorService {
     const coins: CoinValue[] = [];
     let totalCoins = 0;
 
-    for (const { label, amount } of TILE_SIZES) {
-      const quantity = Math.floor(remaining / amount);
-      remaining %= amount;
-      coins.push({ coinLabel: label, amount, value: quantity });
+    for (const { label, coinValue } of COIN_VALUES) {
+      const quantity = Math.floor(remaining / coinValue);
+      remaining %= coinValue;
+      remaining = Math.round(remaining * 100) / 100;
+      coins.push({ coinLabel: label, amount: coinValue, value: quantity });
       totalCoins += quantity;
     }
 

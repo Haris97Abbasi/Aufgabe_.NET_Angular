@@ -33,3 +33,7 @@
 
   <button type="submit" [disabled]="form.invalid">Berechnen</button>
 </form>
+
+@if (result) {
+  <pre class="result-debug">{{ result | json }}</pre>
+}

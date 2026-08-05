@@ -1,22 +1,24 @@
 import { Component, inject } from '@angular/core';
-import {
-  FormBuilder,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
+import { JsonPipe } from '@angular/common';
+import { CoinCalculationResult } from '../../models/coin-calculation-result.model';
+import { CoinApiService } from '../../services/coin-api.service';
+import { CoinCalculatorService } from '../../services/coin-calculator.service';
 
 export type CalculationMode = 'frontend' | 'backend';
 
 @Component({
   selector: 'app-coin-calculator',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, JsonPipe],
   templateUrl: './coin-calculator.html',
   styleUrl: './coin-calculator.css',
 })
 
 export class CoinCalculator {
   private readonly fb = inject(FormBuilder);
+  private readonly calculatorService = inject(CoinCalculatorService);
+  private readonly apiService = inject(CoinApiService);
 
   readonly form = this.fb.group({
     amount: this.fb.control<number | null>(null, [
@@ -26,6 +28,8 @@ export class CoinCalculator {
     ]),
     mode: this.fb.control<CalculationMode>('frontend', { nonNullable: true }),
   });
+
+  result: CoinCalculationResult | null = null;
 
   get amountLabel(): string {
     const amount = this.form.controls.amount.value;
@@ -37,5 +41,16 @@ export class CoinCalculator {
       this.form.markAllAsTouched();
       return;
     }
+
+    const { amount, mode } = this.form.getRawValue();
+
+    if (mode === 'frontend') {
+      this.result = this.calculatorService.calculate(amount!);
+    } else {
+      this.apiService.calculate(amount!).subscribe((result) => {
+        this.result = result;
+      });
+    }
+
   }
 }
