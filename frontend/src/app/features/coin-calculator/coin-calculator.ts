@@ -30,6 +30,7 @@ export class CoinCalculator {
   });
 
   result: CoinCalculationResult | null = null;
+  previousResult: CoinCalculationResult | null = null;
 
   get amountLabel(): string {
     const amount = this.form.controls.amount.value;
@@ -45,12 +46,15 @@ export class CoinCalculator {
     const { amount, mode } = this.form.getRawValue();
 
     if (mode === 'frontend') {
-      this.result = this.calculatorService.calculate(amount!);
-    } else {
-      this.apiService.calculate(amount!).subscribe((result) => {
-        this.result = result;
-      });
-    }
-
+        this.applyResult = this.calculatorService.calculate(amount!);
+      } else {
+        this.apiService.calculate(amount!).subscribe((result) => this.applyResult(result));
+      }
   }
+
+  private applyResult(newResult: CoinCalculationResult): void {
+    this.previousResult = this.result;
+    this.result = newResult;
+  }
+
 }
